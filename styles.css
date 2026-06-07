@@ -1,0 +1,259 @@
+/* ═══════════════════════════════════════════════════
+   DeepSeek Chat Exporter — styles.css
+   Floating toolbar + mind map panel
+═══════════════════════════════════════════════════ */
+
+/* ── Floating Toolbar ─────────────────────────────── */
+#dse-toolbar {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.10), -1px 0 6px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+#dse-toolbar button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+  letter-spacing: 0.2px;
+}
+
+#dse-toolbar button:last-child {
+  border-bottom: none;
+}
+
+#dse-toolbar button:hover {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+#dse-pdf-btn:hover {
+  background: #eff6ff !important;
+  color: #2563eb !important;
+}
+
+#dse-pdf-btn:hover svg {
+  stroke: #2563eb;
+}
+
+#dse-map-btn:hover {
+  background: #f5f3ff !important;
+  color: #7c3aed !important;
+}
+
+#dse-map-btn:hover svg {
+  stroke: #7c3aed;
+}
+
+#dse-toolbar button svg {
+  flex-shrink: 0;
+  stroke: #94a3b8;
+  transition: stroke 0.15s;
+}
+
+/* ── Mind Map Panel ───────────────────────────────── */
+#dse-panel {
+  position: fixed;
+  top: 0;
+  right: -480px;
+  width: 460px;
+  height: 100vh;
+  background: #f8fafc;
+  border-left: 1px solid #e2e8f0;
+  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.12);
+  z-index: 999998;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#dse-panel.open {
+  right: 0;
+}
+
+#dse-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+#dse-panel-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: -0.2px;
+}
+
+#dse-panel-close {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  color: #64748b;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+#dse-panel-close:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+#dse-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+#dse-panel-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+#dse-panel-body::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 2px;
+}
+
+#dse-mindmap-container {
+  width: 100%;
+}
+
+#dse-mindmap-container svg {
+  width: 100%;
+  height: auto;
+}
+
+.dse-empty {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 40px 20px;
+}
+
+/* ── Sweep Notice (Loading Toast) ─────────────────── */
+#dse-sweep-notice {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  z-index: 10000000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#dse-sweep-notice.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+#dse-sweep-notice .spinner, .dse-loading .spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: dse-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes dse-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Print Styles ─────────────────────────────────── */
+@media print {
+
+  /* Hide extension UI */
+  #dse-toolbar,
+  #dse-panel {
+    display: none !important;
+  }
+
+  /* Print header */
+  #dse-print-header {
+    display: block !important;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+
+  #dse-print-header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 6px;
+    font-family: system-ui, sans-serif;
+  }
+
+  #dse-print-header p {
+    font-size: 11px;
+    color: #64748b;
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+
+  /* Ensure code blocks print cleanly */
+  pre, code {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    font-size: 11px !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Avoid breaking messages across pages */
+  [class*="message"] {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
